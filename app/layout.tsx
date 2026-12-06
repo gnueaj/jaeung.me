@@ -53,8 +53,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 src="/profile-portrait.jpg"
                 alt="Profile Picture"
                 className="mx-auto h-[150px] w-[120px] rounded-2xl object-cover object-[50%_40%] md:aspect-[4/5] md:h-auto md:w-[86%]"
-                width={1053}
-                height={1401}
+                width={778}
+                height={1037}
                 priority
                 unoptimized
               />

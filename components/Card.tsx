@@ -30,12 +30,12 @@ export default async function Card({
       <div
         className={twMerge([
           "group h-[230px] overflow-hidden rounded-xl border transition-all duration-300 ease-in-out hover:-translate-y-1",
-          "hover:shadow-primary/50 hover:border-primary/50 border-zinc-200 bg-white hover:shadow-lg",
-          "dark:hover:border-primary/60 dark:border-zinc-800 dark:bg-zinc-900",
+          "border-base-300 bg-base-100 hover:shadow-primary/30 hover:border-primary/50 hover:shadow-lg",
+          "dark:hover:border-primary/60",
           "relative mt-2",
         ])}>
         {imagePath && (
-          <div className="relative z-1 h-[120px] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-800">
+          <div className="bg-base-200 relative z-1 h-[120px] w-full overflow-hidden">
             <Image
               src={imagePath}
               alt={`${title} thumbnail`}
@@ -44,7 +44,7 @@ export default async function Card({
               style={{ transform: `scale(${1.1 * (thumbnailScale ?? 1)})` }}
               className="not-prose absolute z-1 border-none object-cover"
             />
-            <div className="absolute inset-0 z-2 border-0 border-none bg-gradient-to-b from-transparent to-white transition-opacity duration-300 dark:from-black/10 dark:to-zinc-900" />
+            <div className="to-base-100 absolute inset-0 z-2 border-0 border-none bg-gradient-to-b from-transparent transition-opacity duration-300 dark:from-black/10" />
           </div>
         )}
         <div className="absolute bottom-0 z-1 flex flex-col gap-2 px-4 pt-4 pb-3">

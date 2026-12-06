@@ -7,13 +7,9 @@
   --font-sans: var(--font-open-sans), var(--font-noto-sans-kr), sans-serif;
 }
 
-[data-theme="light"] {
-  --bg: var(--color-zinc-100);
-  --card-bg: var(--color-white);
-}
-[data-theme="dark"] {
-  --bg: var(--color-zinc-950);
-  --card-bg: var(--color-zinc-900);
+:root {
+  --bg: var(--color-base-200);
+  --card-bg: var(--color-base-100);
 }
 
 /* The -my-2/py-2 pair fakes a full-bleed background band behind the mobile
@@ -55,7 +51,7 @@ div.nextra-code {
 }
 
 .me-card {
-  @apply m-0 flex w-full rounded-2xl border border-zinc-200/80 bg-white md:rounded-4xl dark:border-zinc-800 dark:bg-zinc-900;
+  @apply border-base-300 bg-base-100 m-0 flex w-full rounded-2xl border md:rounded-4xl;
 }
 
 .me-hover {
@@ -63,7 +59,7 @@ div.nextra-code {
 }
 
 .me-prose {
-  @apply prose prose-zinc prose-base prose-p:mt-0 prose-p:mb-2 prose-img:rounded-lg dark:prose-invert prose-a:decoration-dotted prose-img:md:px-8 prose-img:my-2 prose-a:text-zinc-900 prose-a:font-normal prose-a:dark:text-zinc-100 max-w-none;
+  @apply prose prose-zinc prose-base prose-p:mt-0 prose-p:mb-2 prose-img:rounded-lg dark:prose-invert prose-a:decoration-dotted prose-img:md:px-8 prose-img:my-2 prose-a:text-secondary prose-a:hover:text-primary prose-a:font-normal max-w-none;
   padding-inline: 0;
   @apply prose-headings:mb-4;
   @apply prose-ul:m-0 prose-li:m-0 prose-li:mb-1 prose-ul:mt-2;
@@ -227,7 +223,7 @@ div.nextra-code {
   --menu-active-text: var(--color-primary-content);
 }
 
-/* Override daisyUI's neutral menu hover with the site's violet palette. */
+/* Use the current theme's primary color for menu hover. */
 .menu .menu-item > a:is(:hover, :focus-visible):not(.me-highlight) {
   color: var(--color-primary);
   background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
@@ -276,12 +272,12 @@ div.nextra-code {
   }
 }
 
-.btn.me-violet-hover:is(:hover, :focus-visible) {
+.btn.me-theme-hover:is(:hover, :focus-visible) {
   color: var(--color-primary);
   background-color: color-mix(in oklab, var(--color-primary) 12%, transparent);
 }
 
-[data-theme="dark"] .btn.me-violet-hover:is(:hover, :focus-visible) {
+[data-theme="dark"] .btn.me-theme-hover:is(:hover, :focus-visible) {
   background-color: color-mix(in oklab, var(--color-primary) 18%, transparent);
 }
 
@@ -335,21 +331,16 @@ body {
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: oklch(100% 0 0);
-  --color-base-200: oklch(98% 0 0);
-  --color-base-300: oklch(95% 0 0);
-  --color-base-content: oklch(21% 0.006 285.885);
-  /* Mint, hue 180. Each is the most saturated in-sRGB value at the contrast its
-     role needs: primary and secondary carry white text AND double as link text on
-     white, so they sit at 4.55:1 and 5.64:1 against white — 4.5:1 is the WCAG AA
-     floor, and going brighter than this is what would break the link-text use.
-     accent carries dark text instead, so it is measured against that (6.23:1). */
-  --color-primary: oklch(55.3% 0.1 180);
-  --color-primary-content: oklch(100% 0 0);
-  --color-secondary: oklch(50.3% 0.091 180);
-  --color-secondary-content: oklch(100% 0 0);
-  --color-accent: oklch(66.8% 0.121 180);
-  --color-accent-content: oklch(21% 0.006 285.885);
+  --color-base-100: #fffdf8;
+  --color-base-200: #f5f0ea;
+  --color-base-300: #e7ded3;
+  --color-base-content: #29231f;
+  --color-primary: #774d35;
+  --color-primary-content: #fffdf8;
+  --color-secondary: #4c647e;
+  --color-secondary-content: #fffdf8;
+  --color-accent: #d6b99c;
+  --color-accent-content: #29231f;
   --color-neutral: oklch(14% 0.005 285.823);
   --color-neutral-content: oklch(92% 0.004 286.32);
   --color-info: oklch(74% 0.16 232.661);
@@ -375,16 +366,16 @@ body {
   default: false;
   prefersdark: false;
   color-scheme: "dark";
-  --color-base-100: oklch(25.33% 0.016 252.42);
-  --color-base-200: oklch(23.26% 0.014 253.1);
-  --color-base-300: oklch(21.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(70.2% 0.183 293.541);
-  --color-primary-content: oklch(21% 0.006 285.885);
-  --color-secondary: oklch(81.1% 0.111 293.571);
-  --color-secondary-content: oklch(21% 0.006 285.885);
-  --color-accent: oklch(60.6% 0.25 292.717);
-  --color-accent-content: oklch(14% 0.005 285.823);
+  --color-base-100: #231e1b;
+  --color-base-200: #191614;
+  --color-base-300: #382f29;
+  --color-base-content: #f0e7df;
+  --color-primary: #d6a782;
+  --color-primary-content: #231e1b;
+  --color-secondary: #9db2ca;
+  --color-secondary-content: #231e1b;
+  --color-accent: #b98969;
+  --color-accent-content: #231e1b;
   --color-neutral: oklch(14% 0.005 285.823);
   --color-neutral-content: oklch(92% 0.004 286.32);
   --color-info: oklch(74% 0.16 232.661);

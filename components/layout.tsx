@@ -12,7 +12,7 @@ export const Footer: FC<{
         <ThemeSwitch
           showLabel
           size={16}
-          className="btn btn-ghost btn-sm me-violet-hover flex items-center gap-2 rounded-lg"
+          className="btn btn-ghost btn-sm me-theme-hover flex items-center gap-2 rounded-lg"
         />
         {children ? <small data-pagefind-ignore="all">{children}</small> : null}
       </footer>

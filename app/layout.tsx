@@ -50,12 +50,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <aside className="sticky top-[-160px] z-3 -mb-4 flex w-full flex-col gap-2 md:fixed md:top-4 md:h-[calc(100vh-2rem)] md:max-w-2xs md:min-w-2xs md:gap-2">
             <section className="me-card after-bottom-0 after-right-0 after-h-20 relative top-0 z-10 w-full flex-row items-center gap-8 p-4 md:flex-col md:gap-3 md:p-7 md:pb-5">
               <Image
-                src={"/profilepic.jpg"}
+                src="/profile-portrait.jpg"
                 alt="Profile Picture"
-                className="mx-auto h-[150px] w-[120px] rounded-2xl object-cover md:aspect-[4/5] md:h-auto md:w-[86%]"
-                width={1000}
-                height={1250}
+                className="mx-auto h-[150px] w-[120px] rounded-2xl object-cover object-[50%_40%] md:aspect-[4/5] md:h-auto md:w-[86%]"
+                width={1053}
+                height={1401}
                 priority
+                unoptimized
               />
               <div className="flex w-full flex-col overflow-hidden overflow-x-hidden md:items-center">
                 <div className="mb-1 flex w-full items-center justify-between gap-2 md:mb-2 md:block">
@@ -65,7 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <ThemeSwitch
                     size={18}
                     homeOnly
-                    className="btn btn-ghost me-violet-hover flex h-9 min-h-0 w-9 shrink-0 items-center justify-center rounded-lg p-0 md:hidden"
+                    className="btn btn-ghost me-theme-hover flex h-9 min-h-0 w-9 shrink-0 items-center justify-center rounded-lg p-0 md:hidden"
                   />
                 </div>
                 <p className="mb-1 text-xs text-zinc-500 md:text-center dark:text-zinc-400">
@@ -89,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <ThemeSwitch
               size={18}
               homeOnly
-              className="btn btn-ghost me-violet-hover absolute top-3 right-3 z-20 hidden h-9 min-h-0 w-9 items-center justify-center rounded-lg p-0 md:flex"
+              className="btn btn-ghost me-theme-hover absolute top-3 right-3 z-20 hidden h-9 min-h-0 w-9 items-center justify-center rounded-lg p-0 md:flex"
             />
             <article
               className="me-prose me-card drawer-content w-full flex-col"

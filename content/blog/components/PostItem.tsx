@@ -35,7 +35,7 @@ export default async function PostItem({ post }: { post: PageMapItem }) {
       <Link
         href={post.route.replace("/content", "")}
         target="_self"
-        className="hover:bg-primary/10 dark:hover:bg-primary/20 -mx-4 flex justify-between gap-8 rounded-lg px-4 py-3 transition-colors duration-300">
+        className="hover:bg-secondary/10 dark:hover:bg-secondary/15 -mx-4 flex justify-between gap-8 rounded-lg px-4 py-3 transition-colors duration-300">
         <div className="flex flex-col gap-2">
           <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{post.title}</h3>
           {post.frontMatter?.date && (

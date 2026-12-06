@@ -32,7 +32,7 @@ function formatTitle(title: string | null, maxLength: number = 24, defaultString
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
-    const imageURL = `/profilepic.jpg`;
+    const imageURL = `/profile-portrait.jpg`;
     const absoluteImageURL = new URL(imageURL, request.url);
 
     // ?title=<title>
@@ -62,6 +62,7 @@ export async function GET(request: Request) {
             alt="profile"
             width={80}
             height={80}
+            style={{ objectFit: "cover" }}
             tw="rounded-lg mr-4"
           />
           <div tw="flex flex-col">

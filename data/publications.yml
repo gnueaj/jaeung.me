@@ -4,7 +4,8 @@ publications:
     authors: []
     type: ongoing
     venue: "Ongoing work."
-    url: {}
+    url:
+      pdf: https://arxiv.org/abs/2611.17856
 
   - id: measuring-unlearning-depth
     title: "Measuring the Depth of LLM Unlearning via Activation Patching"

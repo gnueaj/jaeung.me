@@ -218,6 +218,59 @@ div.nextra-code {
   margin-bottom: 1.15em;
 }
 
+/* Korean wraps at any syllable by default, so a line could end on "뜻이기" and
+   carry "도 하다" over. keep-all breaks only at spaces, as Korean publishers
+   do; break-word is the escape hatch for a long URL with no space in it. */
+.me-post {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* .me-prose packs list items 4px apart for the home page's CV rows. In a post
+   that left the last sub-item of one point sitting right against the next
+   point, so the groups ran together. Lists now sit in the paragraph rhythm,
+   points that carry sub-points are spaced as groups, and sub-points stay close
+   to their parent so the hierarchy reads from the spacing as well as the
+   indent. */
+.me-post :is(ul, ol) {
+  margin-top: 0;
+  margin-bottom: 1.15em;
+}
+
+.me-post li {
+  margin-block: 0;
+}
+
+.me-post li + li {
+  margin-top: 0.5em;
+}
+
+.me-post :is(ul, ol):has(> li > :is(ul, ol)) > li + li {
+  margin-top: 1.25em;
+}
+
+.me-post li > :is(ul, ol) {
+  margin-top: 0.375em;
+  margin-bottom: 0;
+}
+
+.me-post li li + li {
+  margin-top: 0.375em;
+}
+
+/* A hollow marker under the filled one, so a sub-point doesn't read as a sibling. */
+.me-post li > ul {
+  list-style-type: circle;
+}
+
+/* The default 1.625em indent per level leaves a sub-point barely half the
+   width of a phone screen once the card's own padding is taken out. */
+@media (width < 48rem) {
+  .me-post :is(ul, ol) {
+    padding-inline-start: 1.25em;
+  }
+}
+
 .menu {
   --menu-active-bg: var(--color-primary);
   --menu-active-text: var(--color-primary-content);

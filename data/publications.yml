@@ -2,8 +2,8 @@ publications:
   - id: decode
     title: "DECODE: Diagnosing Interpretability Failures in Automated Interpretation Process"
     authors: []
-    type: ongoing
-    venue: "Ongoing work."
+    type: preprint
+    venue: "Preprint."
     url:
       pdf: https://arxiv.org/abs/2611.17856
 

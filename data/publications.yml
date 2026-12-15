@@ -1,9 +1,13 @@
 publications:
   - id: decode
     title: "DECODE: Diagnosing Interpretability Failures in Automated Interpretation Process"
-    authors: []
-    type: preprint
-    venue: "Preprint."
+    authors:
+      - Dohyun Kim
+      - Jaeung Lee
+      - Donghee Hong
+      - Jaemin Jo
+    type: journal
+    venue: "IEEE Transactions on Visualization and Computer Graphics (**TVCG**, to appear), IEEE PacificVis 2027, Busan, South Korea."
     url:
       pdf: https://arxiv.org/abs/2611.17856
 

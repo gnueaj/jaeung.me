@@ -1,5 +1,6 @@
 publications:
   - id: decode
+    displayYear: 2027
     title: "DECODE: Diagnosing Interpretability Failures in Automated Interpretation Process"
     authors:
       - Dohyun Kim
@@ -7,11 +8,12 @@ publications:
       - Donghee Hong
       - Jaemin Jo
     type: journal
-    venue: "IEEE Transactions on Visualization and Computer Graphics (**TVCG**, to appear), IEEE PacificVis 2027, Busan, South Korea."
+    venue: "IEEE Transactions on Visualization and Computer Graphics (to appear), IEEE PacificVis 2027, Busan, South Korea."
     url:
       pdf: https://arxiv.org/abs/2611.17856
 
   - id: measuring-unlearning-depth
+    displayYear: 2026
     title: "Measuring the Depth of LLM Unlearning via Activation Patching"
     authors:
       - Jaeung Lee
@@ -26,6 +28,7 @@ publications:
       slides: https://gnueaj.github.io/unlearning-depth-score/slides/UDS_EMNLP2026_slides.pdf
 
   - id: suppression-or-deletion
+    displayYear: 2026
     title: "Suppression or Deletion: A Restoration-Based Representation-Level Analysis of Machine Unlearning"
     authors:
       - Yurim Jang
@@ -40,6 +43,7 @@ publications:
       git: https://github.com/Yurim990507/suppression-or-deletion
 
   - id: unlearning-comparator
+    displayYear: 2026
     title: "Unlearning Comparator: A Visual Analytics System for Comparative Evaluation of Machine Unlearning Methods"
     authors:
       - Jaeung Lee
@@ -56,6 +60,7 @@ publications:
       web: https://gnueaj.github.io/Machine-Unlearning-Comparator/
 
   - id: bavisitter
+    displayYear: 2024
     title: "Bavisitter: Integrating Design Guidelines into Large Language Models for Visualization Authoring"
     authors:
       - Jiwon Choi

@@ -228,7 +228,7 @@ export default function Navigation({ sections }: { sections: Section[] }) {
   };
 
   return (
-    <nav aria-label="Main navigation" className="not-prose flex w-full md:flex-col">
+    <nav aria-label="Main navigation" className="not-prose flex w-full min-w-0 md:flex-col">
       <ul
         ref={navigationListRef}
         className="menu flex w-full flex-row flex-nowrap justify-between gap-1 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] md:flex-col [&::-webkit-scrollbar]:hidden">

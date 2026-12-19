@@ -3,28 +3,18 @@
 import { Moon02Icon, Sun01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useTheme } from "next-themes";
-import { usePathname } from "next/navigation";
-import { useMounted } from "nextra/hooks";
 
 export default function ThemeSwitch({
   className,
   size = 18,
   showLabel = false,
-  homeOnly = false,
 }: {
   className?: string;
   size?: number;
   showLabel?: boolean;
-  homeOnly?: boolean;
 }) {
   const { setTheme, resolvedTheme } = useTheme();
-  const pathname = usePathname();
-  const mounted = useMounted();
   const isDark = resolvedTheme === "dark";
-
-  const IconToUse = mounted && isDark ? Moon02Icon : Sun01Icon;
-
-  if (homeOnly && pathname !== "/") return null;
 
   return (
     <button
@@ -32,11 +22,12 @@ export default function ThemeSwitch({
       aria-label="Toggle dark mode"
       title="Toggle dark mode"
       onClick={() => setTheme(isDark ? "light" : "dark")}>
-      <HugeiconsIcon icon={IconToUse} size={size} />
+      <HugeiconsIcon icon={Moon02Icon} size={size} className="dark:hidden" />
+      <HugeiconsIcon icon={Sun01Icon} size={size} className="hidden dark:block" />
       {showLabel && (
         <>
-          <span className="dark:hidden">Light</span>
-          <span className="hidden dark:inline">Dark</span>
+          <span className="dark:hidden">Dark</span>
+          <span className="hidden dark:inline">Light</span>
         </>
       )}
     </button>

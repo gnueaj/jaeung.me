@@ -49,7 +49,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <div className="min-h-2xs max-h-2xs hidden max-w-2xs min-w-2xs md:block" />
           <aside className="sticky top-[-160px] z-3 -mb-4 flex w-full flex-col gap-2 md:fixed md:top-4 md:h-[calc(100vh-2rem)] md:max-w-2xs md:min-w-2xs md:gap-2">
             <section className="me-card after-bottom-0 after-right-0 after-h-20 relative top-0 z-10 w-full flex-row items-center gap-8 p-4 md:flex-col md:gap-3 md:p-7 md:pb-5">
-              <ThemeSwitch className="btn btn-ghost me-theme-hover absolute top-3 right-3 z-10 hidden size-9 rounded-full p-0 md:flex" />
               <Image
                 src="/profile-portrait.jpg"
                 alt="Profile Picture"
@@ -74,10 +73,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </section>
             <div className="me-nav-header">
               <section
-                className="me-card sticky top-0 w-full items-center gap-1 p-2 md:block md:p-4"
+                className="me-card sticky top-0 w-full flex-col p-2 md:block md:p-4"
                 style={{ zIndex: 1000 }}>
                 <Navigation sections={sections} />
-                <ThemeSwitch className="btn btn-ghost me-theme-hover size-10 shrink-0 rounded-full p-0 md:hidden" />
               </section>
             </div>
           </aside>
@@ -90,8 +88,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </article>
             <AttributionFooter />
           </main>
+          <div className="fixed right-2 bottom-4 z-50 flex flex-col items-center gap-2 md:right-8 md:bottom-8">
+            <ThemeSwitch
+              size={20}
+              className="btn btn-circle bg-base-100 border-base-300 text-primary hover:bg-base-200 size-12 shadow-md"
+            />
+            <ScrollToTopButton />
+          </div>
         </ThemeProvider>
-        <ScrollToTopButton />
       </body>
       {siteConfig.gaId && <GoogleAnalytics gaId={siteConfig.gaId} />}
       <Analytics />

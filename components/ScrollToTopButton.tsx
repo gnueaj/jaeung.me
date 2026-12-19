@@ -16,6 +16,7 @@ export default function ScrollToTopButton() {
       }
     };
 
+    toggleVisibility();
     window.addEventListener("scroll", toggleVisibility);
 
     return () => window.removeEventListener("scroll", toggleVisibility);
@@ -34,7 +35,7 @@ export default function ScrollToTopButton() {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="bg-primary text-primary-content me-primary-hover fixed right-2 bottom-4 z-50 h-12 w-12 items-center justify-center rounded-full opacity-70 transition-all duration-300 md:right-8 md:bottom-8"
+          className="bg-primary text-primary-content me-primary-hover flex size-12 items-center justify-center rounded-full opacity-70 transition-colors duration-300"
           aria-label="Scroll to top">
           <HugeiconsIcon icon={ArrowUp01Icon} size={24} className="m-auto" />
         </button>
